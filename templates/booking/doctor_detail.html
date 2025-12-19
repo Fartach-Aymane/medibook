@@ -1,0 +1,56 @@
+<!-- templates/booking/doctor_detail.html -->
+{% extends 'booking/base.html' %}
+{% block title %}Dr. {{ doctor.user.get_full_name }} - MediBook{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div style="display: grid; grid-template-columns: 1fr 2fr; gap: 2rem;">
+        <div style="text-align: center;">
+            <div style="width: 200px; height: 200px; margin: 0 auto; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                <i class="fas fa-user-md" style="font-size: 5rem; color: white;"></i>
+            </div>
+        </div>
+        <div>
+            <h2>Dr. {{ doctor.user.get_full_name }}</h2>
+            <p style="color: #667eea; font-size: 1.2rem; font-weight: 600;"><i class="fas fa-stethoscope"></i> {{ doctor.get_specialization_display }}</p>
+            
+            <div style="margin: 1.5rem 0;">
+                <p><i class="fas fa-briefcase"></i> <strong>Experience:</strong> {{ doctor.years_of_experience }} years</p>
+                <p><i class="fas fa-phone"></i> <strong>Phone:</strong> {{ doctor.phone }}</p>
+                <p><i class="fas fa-dollar-sign"></i> <strong>Consultation Fee:</strong> ${{ doctor.consultation_fee }}</p>
+            </div>
+
+            {% if doctor.bio %}
+            <div style="background: #f9fafb; padding: 1rem; border-radius: 8px; margin: 1rem 0;">
+                <h4>About</h4>
+                <p>{{ doctor.bio }}</p>
+            </div>
+            {% endif %}
+
+            <h4 style="margin-top: 1.5rem;">Available Schedule</h4>
+            {% if schedules %}
+                <div style="display: grid; gap: 0.5rem; margin: 1rem 0;">
+                {% for schedule in schedules %}
+                    <div style="background: #f3f4f6; padding: 0.75rem; border-radius: 8px;">
+                        <strong>{{ schedule.get_day_of_week_display }}:</strong> 
+                        {{ schedule.start_time|time:"h:i A" }} - {{ schedule.end_time|time:"h:i A" }}
+                    </div>
+                {% endfor %}
+                </div>
+            {% else %}
+                <p>Schedule not available</p>
+            {% endif %}
+
+            {% if user.is_authenticated %}
+                <a href="{% url 'book_appointment' doctor.id %}" class="btn btn-primary" style="margin-top: 1.5rem; padding: 1rem 2rem; font-size: 1.1rem;">
+                    <i class="fas fa-calendar-plus"></i> Book Appointment
+                </a>
+            {% else %}
+                <p style="margin-top: 1rem;">
+                    <a href="{% url 'login' %}" class="btn btn-primary">Login to book appointment</a>
+                </p>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

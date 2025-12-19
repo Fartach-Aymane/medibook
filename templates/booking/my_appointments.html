@@ -1,0 +1,123 @@
+<!-- templates/booking/my_appointments.html -->
+{% extends 'booking/base.html' %}
+
+{% block title %}My Appointments - MediBook{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div class="card-header">
+        <h2><i class="fas fa-calendar-check"></i> My Appointments</h2>
+    </div>
+
+            {% for appointment in appointments %}
+            {% if appointment.status == 'confirmed' %}
+        <div style="background:#f9fafb; padding:1.5rem; border-radius:8px; margin-bottom:1rem; border-left:4px solid #10b981;">
+
+        {% elif appointment.status == 'pending' %}
+        <div style="background:#f9fafb; padding:1.5rem; border-radius:8px; margin-bottom:1rem; border-left:4px solid #f59e0b;">
+
+        {% elif appointment.status == 'completed' %}
+        <div style="background:#f9fafb; padding:1.5rem; border-radius:8px; margin-bottom:1rem; border-left:4px solid #3b82f6;">
+
+        {% else %}
+        <div style="background:#f9fafb; padding:1.5rem; border-radius:8px; margin-bottom:1rem; border-left:4px solid #ef4444;">
+        {% endif %}
+
+        
+        <div style="display: flex; justify-content: space-between; align-items: start;">
+            <div style="flex: 1;">
+                <h3 style="margin-bottom: 0.5rem;">
+                    {% if user_type == 'patient' %}
+                        Dr. {{ appointment.doctor.user.get_full_name }}
+                    {% else %}
+                        {{ appointment.patient.user.get_full_name }}
+                    {% endif %}
+                </h3>
+                
+                <p><i class="fas fa-calendar"></i> {{ appointment.date|date:"F d, Y" }}</p>
+                <p><i class="fas fa-clock"></i> {{ appointment.time|time:"h:i A" }}</p>
+                <p><i class="fas fa-notes-medical"></i> {{ appointment.reason }}</p>
+                
+                {% if appointment.status == 'confirmed' %}
+    <span style="
+        display: inline-block;
+        padding: 0.5rem 1rem;
+        border-radius: 20px;
+        font-weight: 600;
+        margin-top: 0.5rem;
+        background: #d1fae5;
+        color: #065f46;
+    ">
+        {{ appointment.get_status_display }}
+    </span>
+
+{% elif appointment.status == 'pending' %}
+    <span style="
+        display: inline-block;
+        padding: 0.5rem 1rem;
+        border-radius: 20px;
+        font-weight: 600;
+        margin-top: 0.5rem;
+        background: #fef3c7;
+        color: #92400e;
+    ">
+        {{ appointment.get_status_display }}
+    </span>
+
+                {% elif appointment.status == 'completed' %}
+                    <span style="
+                        display: inline-block;
+                        padding: 0.5rem 1rem;
+                        border-radius: 20px;
+                        font-weight: 600;
+                        margin-top: 0.5rem;
+                        background: #dbeafe;
+                        color: #1e40af;
+                    ">
+                        {{ appointment.get_status_display }}
+                    </span>
+
+                {% else %}
+                    <span style="
+                        display: inline-block;
+                        padding: 0.5rem 1rem;
+                        border-radius: 20px;
+                        font-weight: 600;
+                        margin-top: 0.5rem;
+                        background: #fee2e2;
+                        color: #991b1b;
+                    ">
+                        {{ appointment.get_status_display }}
+                    </span>
+                {% endif %}
+
+            </div>
+
+            <div style="display: flex; gap: 0.5rem;">
+                {% if user_type == 'patient' and appointment.status != 'completed' and appointment.status != 'cancelled' %}
+                    <form method="POST" action="{% url 'cancel_appointment' appointment.id %}" onsubmit="return confirm('Are you sure you want to cancel this appointment?');">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-danger">
+                            <i class="fas fa-times"></i> Cancel
+                        </button>
+                    </form>
+                {% elif user_type == 'doctor' and appointment.status == 'pending' %}
+                    <form method="POST" action="{% url 'update_appointment' appointment.id %}" style="display: inline;">
+                        {% csrf_token %}
+                        <input type="hidden" name="status" value="confirmed">
+                        <button type="submit" class="btn btn-success">
+                            <i class="fas fa-check"></i> Confirm
+                        </button>
+                    </form>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <p style="text-align: center; padding: 2rem; color: #6b7280;">
+        <i class="fas fa-calendar-times" style="font-size: 3rem; display: block; margin-bottom: 1rem;"></i>
+        No appointments found
+    </p>
+    {% endfor %}
+</div>
+{% endblock %}

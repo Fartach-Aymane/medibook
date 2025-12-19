@@ -1,0 +1,39 @@
+
+<!-- templates/booking/doctors_list.html -->
+{% extends 'booking/base.html' %}
+{% block title %}Find Doctors - MediBook{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h2><i class="fas fa-search"></i> Find Your Doctor</h2>
+    
+    <form method="GET" style="display: flex; gap: 1rem; margin: 1.5rem 0;">
+        <input type="text" name="search" placeholder="Search by name or specialization..." 
+               style="flex: 1; padding: 0.75rem; border: 2px solid #e5e7eb; border-radius: 8px;">
+        <select name="specialization" style="padding: 0.75rem; border: 2px solid #e5e7eb; border-radius: 8px;">
+            <option value="">All Specializations</option>
+            {% for value, label in specializations %}
+                <option value="{{ value }}">{{ label }}</option>
+            {% endfor %}
+        </select>
+        <button type="submit" class="btn btn-primary">Search</button>
+    </form>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 2rem;">
+    {% for doctor in doctors %}
+    <div class="card">
+        <div style="text-align: center; padding: 1rem; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 12px 12px 0 0; margin: -2rem -2rem 1rem -2rem;">
+            <i class="fas fa-user-md" style="font-size: 4rem; color: white;"></i>
+        </div>
+        <h3>Dr. {{ doctor.user.get_full_name }}</h3>
+        <p style="color: #667eea; font-weight: 600;"><i class="fas fa-stethoscope"></i> {{ doctor.get_specialization_display }}</p>
+        <p><i class="fas fa-briefcase"></i> {{ doctor.years_of_experience }} years</p>
+        <p style="color: #059669; font-weight: 700; font-size: 1.2rem;"><i class="fas fa-dollar-sign"></i> {{ doctor.consultation_fee }}</p>
+        <a href="{% url 'doctor_detail' doctor.id %}" class="btn btn-primary" style="width: 100%;">View Profile</a>
+    </div>
+    {% empty %}
+    <p>No doctors found.</p>
+    {% endfor %}
+</div>
+{% endblock %}

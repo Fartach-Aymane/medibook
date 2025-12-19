@@ -1,0 +1,42 @@
+<!-- templates/booking/book_appointment.html -->
+{% extends 'booking/base.html' %}
+{% block title %}Book Appointment - MediBook{% endblock %}
+
+{% block content %}
+<div style="max-width: 600px; margin: 0 auto;">
+    <div class="card">
+        <div class="card-header">
+            <h2><i class="fas fa-calendar-plus"></i> Book Appointment</h2>
+            <p>with Dr. {{ doctor.user.get_full_name }}</p>
+        </div>
+
+        <form method="POST">
+            {% csrf_token %}
+            
+            <div style="margin-bottom: 1.5rem;">
+                <label style="display: block; margin-bottom: 0.5rem; font-weight: 600;">Date *</label>
+                <input type="date" name="date" required 
+                       style="width: 100%; padding: 0.75rem; border: 2px solid #e5e7eb; border-radius: 8px;"
+                       min="{{ today|date:'Y-m-d' }}">
+            </div>
+
+            <div style="margin-bottom: 1.5rem;">
+                <label style="display: block; margin-bottom: 0.5rem; font-weight: 600;">Time *</label>
+                <input type="time" name="time" required 
+                       style="width: 100%; padding: 0.75rem; border: 2px solid #e5e7eb; border-radius: 8px;">
+            </div>
+
+            <div style="margin-bottom: 1.5rem;">
+                <label style="display: block; margin-bottom: 0.5rem; font-weight: 600;">Reason for Visit *</label>
+                <textarea name="reason" rows="4" required
+                          style="width: 100%; padding: 0.75rem; border: 2px solid #e5e7eb; border-radius: 8px;"></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width: 100%; padding: 1rem; font-size: 1.1rem;">
+                <i class="fas fa-check"></i> Confirm Booking
+            </button>
+        </form>
+    </div>
+</div>
+{% endblock %}
+
