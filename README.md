@@ -84,8 +84,8 @@ python manage.py runserver
 
 ## License
 
-MIT License
+MIT License by Fartach Aymane
 
 ## Contact
 
-Your Name - your.email@example.com
+Fartach Aymane - fartachayman@gmail.com
